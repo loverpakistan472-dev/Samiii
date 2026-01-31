@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Samreen 3D Hearts</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(270deg, #0f0c29, #302b63, #24243e);
+        background-size: 600% 600%;
+        animation: bgMove 12s ease infinite;
+        overflow: hidden;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    @keyframes bgMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* 3D Name */
+    .scene {
+        perspective: 1200px;
+        z-index: 10;
+    }
+
+    .name {
+        font-size: 90px;
+        font-weight: 700;
+        letter-spacing: 6px;
+        transform-style: preserve-3d;
+        animation: rotate3d 6s infinite linear;
+        text-shadow:
+            0 0 25px rgba(255,255,255,0.4),
+            0 20px 50px rgba(0,0,0,0.9);
+        transition: color 1s ease;
+        position: relative;
+    }
+
+    .name::before {
+        content: attr(data-text);
+        position: absolute;
+        transform: translateZ(-35px);
+        color: rgba(0,0,0,0.7);
+        filter: blur(3px);
+    }
+
+    @keyframes rotate3d {
+        0% { transform: rotateX(0deg) rotateY(0deg); }
+        50% { transform: rotateX(20deg) rotateY(180deg); }
+        100% { transform: rotateX(0deg) rotateY(360deg); }
+    }
+
+    /* Hearts */
+    .heart {
+        position: absolute;
+        color: rgba(255, 80, 120, 0.8);
+        font-size: 20px;
+        animation: floatUp linear infinite;
+        user-select: none;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(100vh) scale(0.6);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh) scale(1.4);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+    <div class="name" id="name3d" data-text="SAMREEN">
+        SAMREEN
+    </div>
+</div>
+
+<script>
+    /* Name color animation */
+    const colors = [
+        "#ff4ecd", "#00f2ff", "#8aff00",
+        "#ff9f00", "#b300ff", "#ff3b3b"
+    ];
+    let index = 0;
+    const name = document.getElementById("name3d");
+
+    setInterval(() => {
+        name.style.color = colors[index];
+        index = (index + 1) % colors.length;
+    }, 1000);
+
+    /* Heart generator */
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+        heart.style.fontSize = (12 + Math.random() * 25) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 8000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+  </html>
